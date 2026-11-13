@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="FlowForge · 专业在线流程图与图表工作室" />
+  <title>FlowForge · 流程图工作室</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <a class="brand" href="#" id="brand" title="FlowForge">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <rect x="3" y="3" width="7" height="6" rx="1.6" stroke="currentColor" stroke-width="1.9"/>
+            <rect x="14" y="15" width="7" height="6" rx="1.6" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M6.5 9v4.5a2 2 0 0 0 2 2H14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">FlowForge</span>
+        <span class="brand-badge">BETA</span>
+      </a>
+
+      <nav class="menubar" id="menubar" aria-label="主菜单"></nav>
+
+      <div class="header-center">
+        <input id="page-title" class="page-title-input" type="text" value="页面 1"
+               aria-label="当前页面名称" autocomplete="off" spellcheck="false" />
+        <span class="title-status" id="title-status" title="所有更改都会自动保存">
+          <span class="dot"></span><span id="title-status-text">自动保存</span>
+        </span>
+      </div>
+
+      <div class="header-actions" id="header-actions"></div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-tabs" role="tablist">
+          <button class="sidebar-tab active" data-panel="shapes" role="tab">图形</button>
+          <button class="sidebar-tab" data-panel="pages" role="tab">页面</button>
+        </div>
+
+        <div class="sidebar-panel" data-panel-body="shapes">
+          <label class="search-box">
+            <span class="search-icon" id="search-icon"></span>
+            <input id="shape-search" type="search" placeholder="搜索图形、模板…" autocomplete="off" />
+            <kbd class="search-kbd">/</kbd>
+          </label>
+          <div class="shape-scroll" id="shape-groups"></div>
+          <div class="sidebar-foot">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg>
+            拖拽图形到画布，或单击快速添加
+          </div>
+        </div>
+
+        <div class="sidebar-panel hidden" data-panel-body="pages">
+          <button class="add-page-btn" id="add-page">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            新建页面
+          </button>
+          <div class="page-list" id="page-list"></div>
+          <div class="sidebar-foot">双击页面名称可重命名</div>
+        </div>
+      </aside>
+
+      <section class="canvas-area">
+        <div class="toolrail" id="toolrail" role="toolbar" aria-label="绘图工具"></div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas class="ruler ruler-h" id="ruler-h"></canvas>
+          <canvas class="ruler ruler-v" id="ruler-v"></canvas>
+          <div class="ruler-corner"></div>
+
+          <svg id="canvas" xmlns="http://www.w3.org/2000/svg" tabindex="0"
+               aria-label="绘图画布"></svg>
+
+          <div class="canvas-tip" id="canvas-tip">
+            <kbd>空格</kbd> + 拖动平移 · <kbd>Ctrl</kbd> + 滚轮缩放 · 双击编辑文字
+          </div>
+
+          <div class="zoom-controls" id="zoom-controls"></div>
+
+          <div class="minimap" id="minimap" title="导航缩略图">
+            <canvas id="minimap-canvas"></canvas>
+            <div class="minimap-label">导航</div>
+          </div>
+
+          <textarea id="text-editor" class="text-editor" spellcheck="false" wrap="soft" aria-label="编辑文字"></textarea>
+          <div class="context-menu" id="context-menu" role="menu"></div>
+          <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="inspector" id="inspector" aria-label="属性面板">
+        <div class="inspector-head">
+          <div class="inspector-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+            属性
+          </div>
+          <button class="icon-btn small" id="deselect-btn" title="取消选择 (Esc)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="inspector-body" id="inspector-body"></div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left">
+        <span id="status-counts">0 个图形 · 0 条连线</span>
+        <span class="status-divider"></span>
+        <span id="status-save" class="save-state">已保存到本地</span>
+      </div>
+      <div class="status-center" id="status-hint">就绪</div>
+      <div class="status-right">
+        <span id="status-pos">x: 0, y: 0</span>
+        <span class="status-divider"></span>
+        <span id="status-zoom">100%</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="modal-root"></div>
+  <input type="file" id="import-file" accept="application/json,.json,.flow.json" hidden />
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
