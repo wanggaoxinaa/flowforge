@@ -1,6 +1,6 @@
 /* 本地持久化（localStorage） */
 
-const DOC_KEY = 'flowforge.studio.doc.v1';
+const DOC_KEY = 'flowforge.studio.doc.v2';
 const THEME_KEY = 'flowforge.studio.theme';
 const UI_KEY = 'flowforge.studio.ui';
 

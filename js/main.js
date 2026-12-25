@@ -12,7 +12,8 @@ import {
   normalizeDoc,
   DEFAULT_VIEWPORT,
 } from './model.js';
-import { TEMPLATES, getTemplate } from './templates.js';
+import { getTemplate } from './templates.js';
+import defaultDocument from '../default-flow.json' with { type: 'json' };
 import { getShape } from './shapes.js';
 import {
   pageContentBounds,
@@ -113,9 +114,7 @@ class App {
         console.warn('本地文档损坏，已载入示例', e);
       }
     }
-    const demo = TEMPLATES[0].build();
-    this.state.doc = createDoc(demo);
-    this.state.doc.meta.title = 'FlowForge 示例文档';
+    this.state.doc = normalizeDoc(defaultDocument);
     this.bootMode = 'welcome';
   }
 
